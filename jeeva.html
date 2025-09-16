@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Webpage with HTML and JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 1em;
+      text-align: center;
+    }
+    nav {
+      background-color: #333;
+    }
+    nav ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+    }
+    nav li {
+      margin: 0;
+    }
+    nav a {
+      display: block;
+      padding: 1em 2em;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    nav a:hover {
+      background-color: #575757;
+    }
+    main {
+      padding: 2em;
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      min-height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Simple Webpage</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a onclick="changeContent('home')">Home</a></li>
+      <li><a onclick="changeContent('about')">About</a></li>
+      <li><a onclick="changeContent('contact')">Contact</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+    <h2>Welcome to the Home Page</h2>
+    <p>This is the main content of the home page.</p>
+  </main>
+  <script>
+    function changeContent(page) {
+      const content = document.getElementById('content');
+      if (page === 'home') {
+        content.innerHTML = `
+          <h2>Welcome to the Home Page</h2>
+          <p>This is the main content of the home page.</p>
+        `;
+      } else if (page === 'about') {
+        content.innerHTML = `
+          <h2>About Us</h2>
+          <p>This webpage is a simple example using HTML and JavaScript to dynamically update content.</p>
+        `;
+      } else if (page === 'contact') {
+        content.innerHTML = `
+          <h2>Contact Us</h2>
+          <p>You can reach out to us by email at example@example.com</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

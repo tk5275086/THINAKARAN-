@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Thinakaran — Portfolio (All-in-one)</title>
+
+  <!-- Inline CSS (no external file) -->
+
+  <style>
+
+    :root {
+
+      --accent1: #ff4e50;
+
+      --accent2: #f9d423;
+
+      --bg1: #2c5364;
+
+      --bg2: #203a43;
+
+      --bg3: #0f2027;
+
+    }
+
+    * {box-sizing: border-box;margin:0;padding:0}
+
+    body{
+
+      font-family: Arial, Helvetica, sans-serif;
+
+      background: linear-gradient(90deg,var(--bg1),var(--bg2),var(--bg3));
+
+      color:#fff;
+
+      line-height:1.5;
+
+      -webkit-font-smoothing:antialiased;
+
+      min-height:100vh;
+
+      scroll-behavior:smooth;
+
+    }
+
+    header{position:sticky;top:0;background:rgba(0,0,0,.5);padding:14px 20px;z-index:20}
+
+    .navbar{display:flex;justify-content:space-between;align-items:center}
+
+    .logo{font-weight:700;font-size:1.4rem;
+
+      background:linear-gradient(45deg,var(--accent1),var(--accent2));
+
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+
+    }
+
+    .nav-links{list-style:none;display:flex;gap:18px}
+
+    .nav-links a{color:#fff;text-decoration:none;position:relative;padding:4px 0}
+
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent1);transition:width .3s}
+
+    .nav-links a:hover::after{width:100%}
+
+    .hero{height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+
+    #typing-text{font-size:2.6rem;margin-bottom:10px;
+
+      background:linear-gradient(45deg,var(--accent1),var(--accent2));
+
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+
+      text-shadow:0 0 12px rgba(255,78,80,.15);
+
+      animation: glow 2s infinite alternate;
+
+    }
+
+    @keyframes glow{from{text-shadow:0 0 8px rgba(255,78,80,.12)}to{text-shadow:0 0 26px rgba(249,212,35,.18)}}
+
+    .hero p{color:rgba(249,212,35,.95);margin-bottom:18px}
+
+    .btn{display:inline-block;padding:10px 20px;border-radius:25px;background:linear-gradient(45deg,var(--accent1),var(--accent2));color:#111;font-weight:700;border:none;cursor:pointer}
+
+    section{padding:60px 18px;text-align:center}
+
+    .about{max-width:900px;margin:0 auto;background:rgba(255,255,255,0.04);padding:28px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+    .project-list{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+    /* flip card */
+
+    .project-card{perspective:1000px;width:260px;height:180px}
+
+    .project-inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d;border-radius:12px}
+
+    .project-card:hover .project-inner{transform:rotateY(180deg)}
+
+    .project-front,.project-back{position:absolute;inset:0;border-radius:12px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}
+
+    .project-front{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff}
+
+    .project-back{background:linear-gradient(135deg,#ff4e50,#f9d423);color:#111;transform:rotateY(180deg)}
+
+    .btn-light{background:#fff;padding:8px 14px;border-radius:20px;color:#111;text-decoration:none;font-weight:700;margin-top:8px;display:inline-block}
+
+    form{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+
+    input,textarea{padding:12px;border-radius:8px;border:none;outline:none}
+
+    input{background:#fff;color:#111}
+
+    textarea{background:#fff;color:#111;min-height:120px;resize:vertical}
+
+    .hidden{opacity:0;transform:translateY(30px);transition:all .8s ease-out}
+
+    .show{opacity:1;transform:translateY(0)}
+
+    .shake{animation:shake .4s ease}
+
+    @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+
+    footer{padding:18px;text-align:center;background:rgba(0,0,0,.35);margin-top:20px}
+
+    /* small responsive */
+
+    @media (max-width:700px){
+
+      .nav-links{display:none}
+
+      #typing-text{font-size:1.8rem}
+
+      .project-list{gap:14px}
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <nav class="navbar">
+
+      <div class="logo">Thinakaran</div>
+
+      <ul class="nav-links">
+
+        <li><a href="#about">About</a></li>
+
+        <li><a href="#projects">Projects</a></li>
+
+        <li><a href="#contact">Contact</a></li>
+
+      </ul>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <section class="hero">
+
+      <div>
+
+        <h2 id="typing-text"></h2>
+
+        <p>Creative Web Developer skilled in modern technologies.</p>
+
+        <button class="btn" id="view-work">View My Work</button>
+
+      </div>
+
+    </section>
+
+    <section id="about" class="about hidden">
+
+      <h2>About Me</h2>
+
+      <p>I'm Thinakaran — a passionate web developer. I build interactive, colorful, and responsive websites using HTML, CSS and JavaScript.</p>
+
+    </section>
+
+    <section id="projects" class="hidden">
+
+      <h2>Projects</h2>
+
+      <div class="project-list">
+
+        <div class="project-card hidden">
+
+          <div class="project-inner">
+
+            <div class="project-front">
+
+              <h3>Portfolio Website</h3>
+
+              <p>A modern animated portfolio</p>
+
+            </div>
+
+            <div class="project-back">
+
+              <p>Built with HTML/CSS/JS</p>
+
+              <a class="btn-light" href="#" target="_blank">View Demo</a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="project-card hidden">
+
+          <div class="project-inner">
+
+            <div class="project-front">
+
+              <h3>To-Do App</h3>
+
+              <p>Task manager UI</p>
+
+            </div>
+
+            <div class="project-back">
+
+              <p>Built with JavaScript</p>
+
+              <a class="btn-light" href="#" target="_blank">View Demo</a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="contact" class="contact hidden">
+
+      <h2>Contact Me</h2>
+
+      <form id="contactForm">
+
+        <input type="text" name="name" placeholder="Your Name" required />
+
+        <input type="email" name="email" placeholder="Your Email" required />
+
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="btn">Send</button>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer>© 2025 Thinakaran | All Rights Reserved</footer>
+
+  <!-- Inline JS (no external file) -->
+
+  <script>
+
+    // Smooth scroll helper
+
+    function scrollToSection(id){
+
+      const s = document.getElementById(id);
+
+      if(s) s.scrollIntoView({behavior:'smooth'});
+
+    }
+
+    // Typing effect
+
+    const text = "I'm Thinakaran — Web Developer";
+
+    let pos = 0;
+
+    function typeWriter(){
+
+      const el = document.getElementById('typing-text');
+
+      if(!el) return;
+
+      if(pos < text.length){
+
+        el.textContent += text.charAt(pos);
+
+        pos++;
+
+        setTimeout(typeWriter, 80);
+
+      }
+
+    }
+
+    // On DOM ready
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // start typing
+
+      typeWriter();
+
+      // View work button
+
+      document.getElementById('view-work').addEventListener('click', () => scrollToSection('projects'));
+
+      // Form validation + success
+
+      const form = document.getElementById('contactForm');
+
+      form.addEventListener('submit', (e) => {
+
+        e.preventDefault();
+
+        let valid = true;
+
+        form.querySelectorAll('input,textarea').forEach(f => {
+
+          if(!f.value.trim()){
+
+            valid = false;
+
+            f.classList.add('shake');
+
+            setTimeout(()=> f.classList.remove('shake'), 400);
+
+          }
+
+        });
+
+        if(valid){
+
+          alert('✅ Success! Your message has been sent, Thinakaran.');
+
+          form.reset();
+
+        }
+
+      });
+
+      // IntersectionObserver reveal
+
+      const obs = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+          if(entry.isIntersecting){
+
+            entry.target.classList.add('show');
+
+          }
+
+        });
+
+      }, {threshold:0.2});
+
+      document.querySelectorAll('.hidden').forEach(el => obs.observe(el));
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
